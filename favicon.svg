@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tactic">
+  <rect width="64" height="64" rx="10" fill="#121417"/>
+  <rect x="6.5" y="6.5" width="51" height="51" rx="7" fill="none" stroke="#2B323A" stroke-width="2"/>
+  <!-- mast: a braced tower, tapering, over a deck -->
+  <path d="M25 15h14v4H25z" fill="#E07C3C"/>
+  <path d="M27 19 L23 42 M37 19 L41 42" stroke="#E07C3C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26.4 24 L37.6 24 M25.6 29 L38.4 29 M24.8 34 L39.2 34" stroke="#9FC7DA" stroke-width="1.6" opacity=".55"/>
+  <path d="M20 42h24v5H20z" fill="#E6DFD3"/>
+  <path d="M32 47 L32 53" stroke="#E07C3C" stroke-width="3" stroke-linecap="round"/>
+</svg>

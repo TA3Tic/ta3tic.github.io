@@ -1,0 +1,1062 @@
+<title>Tactic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+:root{
+  --ground:#121417;
+  --ground-deep:#0C0E11;
+  --surface:#191D23;
+  --surface-2:#1F242B;
+  --line:#2B323A;
+  --line-soft:#212830;
+  --amber:#E07C3C;
+  --amber-lift:#F2A76A;
+  --ice:#9FC7DA;
+  --bone:#E6DFD3;
+  --text:#CDD3D9;
+  --mute:#858E98;
+  --mute-deep:#5D666F;
+
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+
+  --pad:clamp(20px,5vw,64px);
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box;}
+
+/* minimal reset — the page has to stand up on a bare browser default sheet */
+h5{margin:0;font-size:inherit;font-weight:inherit;}
+figure{margin:0;}
+img,video{max-width:100%;}
+button,input,select,textarea{font:inherit;color:inherit;}
+
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16.5px;
+  line-height:1.62;
+  font-variation-settings:"wdth" 100,"wght" 400;
+  -webkit-font-smoothing:antialiased;
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{animation:none !important;transition:none !important;}
+}
+
+/* ---------- primitives ---------- */
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;}
+
+h1,h2,h3,h4{margin:0;color:var(--bone);text-wrap:balance;}
+
+h2{
+  font-size:clamp(28px,4.4vw,44px);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  font-variation-settings:"wdth" 112,"wght" 720;
+  text-transform:uppercase;
+}
+
+h3{
+  font-size:clamp(22px,3vw,31px);
+  line-height:1.08;
+  letter-spacing:-.01em;
+  font-variation-settings:"wdth" 108,"wght" 700;
+  text-transform:uppercase;
+}
+
+p{margin:0;}
+
+a{color:var(--amber-lift);text-decoration:none;border-bottom:1px solid rgba(224,124,60,.35);transition:border-color .18s,color .18s;}
+a:hover{color:var(--bone);border-bottom-color:var(--amber);}
+a:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:1px;}
+
+code{
+  font-family:var(--mono);font-size:.86em;letter-spacing:.01em;
+  color:var(--ice);background:var(--surface-2);padding:1px 5px;
+}
+
+em{font-style:normal;color:var(--bone);font-variation-settings:"wdth" 100,"wght" 620;}
+
+/* corner tick marks — drawing-sheet registration */
+.sheet{position:relative;}
+.sheet::before,.sheet::after{
+  content:"";position:absolute;width:13px;height:13px;pointer-events:none;
+  border-color:var(--line);border-style:solid;
+}
+.sheet::before{top:-1px;left:-1px;border-width:1px 0 0 1px;}
+.sheet::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0;}
+
+/* ---------- left index rail ---------- */
+
+.rail{
+  position:fixed;left:22px;top:50%;transform:translateY(-50%);
+  z-index:20;display:none;flex-direction:column;gap:13px;
+}
+.rail a{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute-deep);border:0;display:flex;align-items:center;gap:8px;
+}
+.rail a::before{content:"";width:12px;height:1px;background:var(--line);transition:width .2s,background .2s;}
+.rail a:hover,.rail a.on{color:var(--bone);}
+.rail a:hover::before,.rail a.on::before{width:22px;background:var(--amber);}
+@media (min-width:1320px){.rail{display:flex;}}
+
+/* ---------- hero ---------- */
+
+.hero{
+  border-bottom:1px solid var(--line-soft);
+  padding:clamp(30px,6vw,56px) 0 0;
+  overflow:hidden;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(18px,4vw,52px);
+  align-items:end;
+}
+
+.hero-copy{padding-bottom:clamp(26px,5vw,54px);}
+
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:clamp(22px,4vw,38px);
+}
+.eyebrow i{display:block;width:5px;height:5px;background:var(--amber);font-style:normal;}
+
+.wip{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-top:clamp(20px,3vw,26px);
+  padding:9px 15px;border:1px solid var(--amber);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--amber-lift);
+}
+.wip s{
+  display:block;width:6px;height:6px;background:var(--amber);text-decoration:none;
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+@media (prefers-reduced-motion:reduce){.wip s{animation:none;}}
+
+.status-note{
+  border:1px solid var(--line);border-left:3px solid var(--amber);
+  background:var(--surface);padding:18px 22px;margin-bottom:clamp(26px,4vw,38px);
+  font-size:15.2px;color:var(--text);line-height:1.62;
+}
+.status-note b{
+  display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--amber);margin-bottom:8px;
+}
+
+.hero h1{
+  /* sized to FIT its grid column — at 15.5vw the last letter was clipped
+     by the hero's overflow:hidden */
+  font-size:clamp(46px,9.4vw,112px);
+  line-height:.86;
+  letter-spacing:-.022em;
+  font-variation-settings:"wdth" 112,"wght" 780;
+  text-transform:uppercase;
+  margin-bottom:clamp(20px,3vw,30px);
+  max-width:100%;
+  overflow-wrap:normal;
+}
+.hero h1 span{display:block;color:var(--amber);}
+
+.lede{
+  font-size:clamp(16.5px,2vw,20.5px);
+  line-height:1.5;
+  color:var(--text);
+  max-width:34ch;
+}
+.lede b{color:var(--bone);font-variation-settings:"wdth" 100,"wght" 620;}
+
+.hero-art{position:relative;min-height:280px;align-self:end;}
+.hero-art img{
+  display:block;width:100%;max-width:100%;height:auto;
+  -webkit-mask-image:radial-gradient(115% 92% at 52% 46%,#000 44%,rgba(0,0,0,.55) 72%,transparent 96%);
+  mask-image:radial-gradient(115% 92% at 52% 46%,#000 44%,rgba(0,0,0,.55) 72%,transparent 96%);
+}
+.hero-art figcaption{
+  position:absolute;bottom:14px;right:0;max-width:22ch;text-align:right;
+  font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--mute-deep);line-height:1.7;
+}
+
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:0;}
+  .hero-copy{order:1;padding-bottom:20px;}
+  .hero-art{order:2;margin:0 calc(var(--pad)*-.5);}
+  .hero-art figcaption{position:static;text-align:left;max-width:none;margin-top:-18px;padding:0 4px 18px;}
+}
+
+/* ---------- datum strip ---------- */
+
+.datum{
+  border-bottom:1px solid var(--line-soft);
+  background:var(--ground-deep);
+}
+.datum-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.datum-cell{padding:22px 0 24px;border-left:1px solid var(--line-soft);padding-left:18px;}
+.datum-cell:first-child{border-left:0;padding-left:0;}
+.datum-cell b{
+  display:block;font-family:var(--sans);
+  font-size:clamp(24px,3.4vw,36px);line-height:1;letter-spacing:-.02em;
+  font-variation-settings:"wdth" 104,"wght" 700;
+  color:var(--bone);font-variant-numeric:tabular-nums;margin-bottom:9px;
+}
+.datum-cell b small{
+  font-family:var(--mono);font-size:.38em;letter-spacing:.06em;
+  color:var(--amber);vertical-align:.28em;margin-left:3px;
+}
+.datum-cell span{
+  font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--mute);display:block;line-height:1.6;
+}
+@media (max-width:720px){
+  .datum-grid{grid-template-columns:1fr 1fr;}
+  .datum-cell:nth-child(3){border-left:0;padding-left:0;}
+  .datum-cell:nth-child(-n+2){border-bottom:1px solid var(--line-soft);}
+}
+
+/* ---------- section rules ---------- */
+
+section{padding:clamp(52px,8vw,104px) 0 0;}
+
+.rule{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:clamp(28px,4vw,44px);
+}
+.rule .tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--amber);white-space:nowrap;
+}
+.rule .ln{flex:1;height:1px;background:var(--line);transform-origin:left;}
+.rule .idx{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  color:var(--mute-deep);font-variant-numeric:tabular-nums;
+}
+
+.reveal .ln{transform:scaleX(0);}
+.reveal.in .ln{transform:scaleX(1);transition:transform .7s cubic-bezier(.22,.61,.36,1);}
+
+.section-head{max-width:56ch;margin-bottom:clamp(30px,5vw,52px);}
+.section-head p{color:var(--mute);margin-top:16px;font-size:16px;}
+
+/* ---------- work entries ---------- */
+
+.entry{
+  border-top:1px solid var(--line-soft);
+  padding:clamp(30px,4.5vw,48px) 0;
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:clamp(22px,4vw,56px);
+}
+.entry:first-of-type{border-top:0;padding-top:0;}
+
+.entry-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+.entry-head h3.long{font-size:clamp(19px,2.5vw,26px);line-height:1.1;max-width:17ch;}
+.entry-head .kind{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ice);
+}
+.entry-thesis{color:var(--text);max-width:46ch;}
+
+.notes{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;}
+.notes li{
+  position:relative;padding-left:22px;font-size:15.2px;line-height:1.6;color:var(--mute);
+  max-width:52ch;
+}
+.notes li::before{
+  content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:var(--amber);
+}
+.notes li b{color:var(--text);font-variation-settings:"wdth" 100,"wght" 600;}
+
+.spec{
+  border:1px solid var(--line-soft);
+  background:var(--surface);
+  align-self:start;
+}
+.spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;}
+.spec dt,.spec dd{
+  margin:0;padding:11px 15px;border-bottom:1px solid var(--line-soft);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;line-height:1.7;
+}
+.spec dt{color:var(--mute-deep);border-right:1px solid var(--line-soft);white-space:nowrap;}
+.spec dd{color:var(--text);}
+.spec dl>:nth-last-child(-n+2){border-bottom:0;}
+
+@media (max-width:860px){
+  .entry{grid-template-columns:1fr;}
+}
+
+/* ---------- gameplay clips ---------- */
+
+.clips{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);
+}
+.clips figure{margin:0;background:var(--ground-deep);display:flex;flex-direction:column;}
+.clips video{display:block;width:100%;height:auto;background:#000;}
+.clips figcaption{
+  padding:14px 16px 16px;border-top:1px solid var(--line-soft);margin-top:auto;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mute);line-height:1.75;
+}
+.clips figcaption b{color:var(--amber);font-weight:500;}
+@media (max-width:820px){.clips{grid-template-columns:1fr;}}
+
+/* ---------- rig gallery ---------- */
+
+.rig{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:1px;background:var(--line-soft);
+  border:1px solid var(--line-soft);
+}
+.rig figure{margin:0;background:var(--ground-deep);display:flex;flex-direction:column;}
+.rig figure.wide{grid-column:1 / -1;}
+.rig img{display:block;width:100%;height:auto;}
+.rig figcaption{
+  padding:14px 16px 16px;border-top:1px solid var(--line-soft);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mute);line-height:1.75;
+}
+.rig figcaption b{color:var(--amber);font-weight:500;}
+@media (max-width:720px){
+  .rig{grid-template-columns:1fr;}
+}
+
+.gallery{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;background:var(--line-soft);
+  border:1px solid var(--line-soft);border-top:0;
+}
+.gallery figure{margin:0;background:var(--ground-deep);display:flex;flex-direction:column;}
+.gallery figure.wide{grid-column:1 / -1;}
+.gallery img{display:block;width:100%;height:auto;}
+.gallery figcaption{
+  padding:13px 15px 15px;border-top:1px solid var(--line-soft);margin-top:auto;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--mute);line-height:1.75;
+}
+.gallery figcaption b{color:var(--amber);font-weight:500;}
+@media (max-width:860px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr;}}
+
+h3.sub{
+  margin-top:clamp(44px,6vw,72px);
+  font-size:clamp(20px,2.6vw,27px);
+}
+.sub-copy{
+  margin-top:14px;margin-bottom:clamp(22px,3vw,30px);
+  max-width:62ch;color:var(--mute);font-size:15.5px;
+}
+
+.ores{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);
+}
+.ores figure{margin:0;background:var(--ground-deep);display:flex;flex-direction:column;}
+.ores img{display:block;width:100%;height:auto;}
+.ores figcaption{
+  padding:11px 13px 13px;border-top:1px solid var(--line-soft);margin-top:auto;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--bone);
+}
+@media (max-width:760px){.ores{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+.craft{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,34px);
+  margin-top:clamp(30px,4vw,44px);
+}
+.craft div{border-top:1px solid var(--line);padding-top:18px;}
+.craft h4{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:11px;font-weight:500;
+}
+.craft p{font-size:14.8px;line-height:1.62;color:var(--mute);}
+@media (max-width:760px){.craft{grid-template-columns:1fr;}}
+
+/* ---------- capability grid ---------- */
+
+.caps{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);
+}
+.caps .group{
+  grid-column:1 / -1;background:var(--ground-deep);
+  padding:11px 18px;margin:0;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--amber);font-weight:500;
+}
+.caps article{background:var(--surface);padding:clamp(16px,2vw,21px);}
+.caps h5{
+  margin:0 0 7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;
+  color:var(--bone);font-weight:500;line-height:1.4;
+}
+.caps p{font-size:13.8px;line-height:1.58;color:var(--mute);}
+@media (max-width:900px){.caps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:600px){.caps{grid-template-columns:1fr;}}
+
+/* ---------- script index ---------- */
+
+.scripts{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);
+}
+.scripts .group{
+  grid-column:1 / -1;background:var(--ground-deep);
+  padding:11px 18px;margin:0;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--amber);font-weight:500;
+}
+.scripts article{background:var(--surface);padding:clamp(18px,2.4vw,24px);}
+.scripts h5{
+  margin:0 0 9px;font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;
+  color:var(--bone);font-weight:500;
+}
+.scripts p{font-size:14.6px;line-height:1.62;color:var(--mute);}
+@media (max-width:760px){.scripts{grid-template-columns:1fr;}}
+
+/* ---------- code module ---------- */
+
+.module{border:1px solid var(--line-soft);background:var(--surface);}
+
+.module-head{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:clamp(20px,4vw,48px);padding:clamp(24px,3.5vw,36px);
+  border-bottom:1px solid var(--line-soft);
+}
+.module-head h3{margin-bottom:14px;}
+.module-head .spec{background:var(--ground-deep);}
+
+.block{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:0;border-top:1px solid var(--line-soft);
+}
+.block:first-of-type{border-top:0;}
+.block-copy{padding:clamp(22px,3.2vw,32px);border-right:1px solid var(--line-soft);}
+.block-copy h4{
+  font-size:17px;line-height:1.2;letter-spacing:-.005em;
+  font-variation-settings:"wdth" 105,"wght" 670;margin-bottom:11px;
+}
+.block-copy p{font-size:15px;color:var(--mute);line-height:1.66;}
+
+pre.code{
+  margin:0;padding:clamp(20px,3vw,28px);background:var(--ground-deep);
+  overflow-x:auto;font-size:12.6px;line-height:1.85;
+}
+pre.code code{
+  font-family:var(--mono);background:none;padding:0;color:var(--bone);
+  font-size:inherit;letter-spacing:0;white-space:pre;display:block;
+}
+pre.code .c{color:var(--mute-deep);}
+pre.code .k{color:var(--amber);}
+pre.code .n{color:var(--ice);}
+
+@media (max-width:900px){
+  .module-head{grid-template-columns:1fr;}
+  .block{grid-template-columns:1fr;}
+  .block-copy{border-right:0;border-bottom:1px solid var(--line-soft);}
+}
+
+/* ---------- practice ---------- */
+
+.practice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3.5vw,44px);}
+.practice div{display:flex;gap:16px;}
+.practice .n{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--amber);
+  padding-top:4px;font-variant-numeric:tabular-nums;
+}
+.practice h4{
+  font-size:17px;font-variation-settings:"wdth" 104,"wght" 660;letter-spacing:-.005em;margin-bottom:8px;
+}
+.practice p{font-size:15px;color:var(--mute);line-height:1.62;max-width:44ch;}
+@media (max-width:760px){.practice{grid-template-columns:1fr;}}
+
+/* ---------- contact ---------- */
+
+.contact{
+  border:1px solid var(--line);
+  background:var(--surface);
+  padding:clamp(28px,5vw,56px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,48px);align-items:center;
+  margin-top:clamp(28px,4vw,40px);
+}
+.contact h3{margin-bottom:14px;}
+.contact p{color:var(--mute);max-width:44ch;font-size:15.5px;}
+.contact .links{display:flex;flex-direction:column;gap:11px;}
+.contact .links a{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+  border:1px solid var(--line);padding:13px 20px;color:var(--bone);text-align:center;
+  transition:border-color .18s,color .18s,background .18s;white-space:nowrap;
+}
+.contact .links a:hover{border-color:var(--amber);color:var(--amber-lift);background:var(--surface-2);}
+.contact .links a.primary{border-color:var(--amber);color:var(--amber-lift);}
+.contact .links a.primary:hover{background:var(--amber);color:var(--ground-deep);}
+.contact .links .handle{
+  border:1px solid var(--line);padding:13px 20px;text-align:center;
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
+  color:var(--bone);background:var(--ground-deep);white-space:nowrap;
+  display:flex;flex-direction:column;gap:6px;align-items:center;
+}
+.contact .links .handle em{
+  font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute-deep);
+}
+@media (max-width:760px){.contact{grid-template-columns:1fr;}}
+
+/* ---------- footer / revision block ---------- */
+
+footer{margin-top:clamp(56px,8vw,100px);border-top:1px solid var(--line-soft);background:var(--ground-deep);}
+.revblock{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+}
+.revblock div{padding:20px 0 22px;border-left:1px solid var(--line-soft);padding-left:16px;color:var(--bone);}
+.revblock div:first-child{border-left:0;padding-left:0;}
+.revblock span{display:block;color:var(--mute-deep);margin-bottom:7px;}
+@media (max-width:700px){
+  .revblock{grid-template-columns:1fr 1fr;}
+  .revblock div:nth-child(3){border-left:0;padding-left:0;}
+  .revblock div:nth-child(-n+2){border-bottom:1px solid var(--line-soft);}
+}
+</style>
+
+<nav class="rail" aria-label="Section index">
+  <a href="#systems"><span>Systems</span></a>
+  <a href="#work"><span>Project</span></a>
+  <a href="#rig"><span>Models</span></a>
+  <a href="#tools"><span>Scripts</span></a>
+  <a href="#practice"><span>Method</span></a>
+  <a href="#contact"><span>Contact</span></a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> Game systems <i></i> 3D <i></i> Tools</div>
+        <h1>Tactic</h1>
+        <p class="lede">I build the systems that make a Roblox game work — <b>economies, procedural worlds, machine logic</b> — and I model every machine that goes in them.</p>
+        <p class="wip"><s></s> In development — not released yet</p>
+      </div>
+      <figure class="hero-art">
+        <img src="__IMG_HERO__" alt="Low-poly amber and steel drilling rig: a braced lattice mast over a hexagonal deck, standing on four outriggers, with a helical auger beneath.">
+        <figcaption>Fig. 01 — Drill rig<br>Modelled in Blender</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<div class="datum">
+  <div class="wrap">
+    <div class="datum-grid">
+      <div class="datum-cell"><b>Luau</b><span>Systems and<br>gameplay code</span></div>
+      <div class="datum-cell"><b>Blender</b><span>Hard-surface<br>modelling</span></div>
+      <div class="datum-cell"><b>60<small>+</small></b><span>Models built<br>and exported</span></div>
+      <div class="datum-cell"><b>13</b><span>Core scripts<br>written and owned</span></div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ SYSTEMS ============ -->
+<section id="systems">
+  <div class="wrap">
+    <div class="rule reveal"><span class="tag">What I build</span><span class="ln"></span><span class="idx">01 / 06</span></div>
+
+    <div class="section-head">
+      <h2>Core systems,<br>any game</h2>
+      <p>Simulators, tycoons, RPGs — most of them need the same spine underneath. This is the work I take on, and none of it is tied to one genre or one project.</p>
+    </div>
+
+    <div class="caps sheet">
+      <h4 class="group">Player and progression</h4>
+      <article><h5>Player data</h5><p>Everything a player owns, saved and restored — safe against a retry, and against a write that fails.</p></article>
+      <article><h5>Progression</h5><p>Levels, unlocks and pacing, so the next goal is always in sight.</p></article>
+      <article><h5>Rewards</h5><p>What a player gets, when they get it, and why it feels earned.</p></article>
+      <article><h5>Leaderboards</h5><p>Session and all-time boards, ranked on what the game is actually about.</p></article>
+
+      <h4 class="group">Economy</h4>
+      <article><h5>Economy</h5><p>Currencies, sources and sinks, priced against each other so income means something.</p></article>
+      <article><h5>Shops</h5><p>Stock, tiers and prices, driven from config rather than hand-built screens.</p></article>
+      <article><h5>Purchases</h5><p>Gamepasses and Developer Products, with receipts handled so nothing is ever credited twice.</p></article>
+      <article><h5>Inventory</h5><p>Carrying, stacking, sorting and capacity — and what happens when a bag is full.</p></article>
+
+      <h4 class="group">Things to do</h4>
+      <article><h5>Jobs and activities</h5><p>The repeatable loop a player comes back for, and what it pays.</p></article>
+      <article><h5>Quests</h5><p>Objectives, live tracking, completion and the reward on the end of it.</p></article>
+      <article><h5>Spawning</h5><p>Players, NPCs, pickups and respawn rules — including where a player lands after a mistake.</p></article>
+
+      <h4 class="group">World and characters</h4>
+      <article><h5>NPC interactions</h5><p>Characters worth walking up to: prompts, dialogue, and NPCs that go and do a job.</p></article>
+      <article><h5>Interactive locations</h5><p>Doors, pads, zones and prompts that fire the right thing at the right range.</p></article>
+
+      <h4 class="group">Gameplay wired to the interface</h4>
+      <article><h5>Buttons, menus and prompts</h5><p>The screens a player actually touches, connected to the systems underneath in both directions.</p></article>
+      <article><h5>Notifications</h5><p>Telling a player what just happened, without burying the screen they are trying to play through.</p></article>
+      <article><h5>Purchase flows</h5><p>The prompt, the confirmation and the thing arriving — end to end, so a purchase never lands in nothing.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="rule reveal"><span class="tag">Current project</span><span class="ln"></span><span class="idx">02 / 06</span></div>
+
+    <div class="section-head">
+      <h2>What I'm<br>working on</h2>
+      <p>My upcoming game, and the place all of the above is being proven. I took it from an empty place file to a running one on my own — server, data, interface and every model in it.</p>
+    </div>
+
+    <div class="status-note">
+      <b>In development — not released</b>
+      This one is still being built. The systems described here are running and playable in Studio, and the figures are what they measure today. Both are still moving.
+    </div>
+
+    <article class="entry">
+      <div>
+        <div class="entry-head"><h3 class="long">Build Your Own Industrial Mining Corporation</h3><span class="kind">Simulator · in development</span></div>
+        <p class="entry-thesis">Six players, six private plots, each running their own site and their own machines. Every item, machine body and shop row reads from a single config table, so the entire economy can be re-tuned without touching a line of game code.</p>
+        <ul class="notes">
+          <li><b>A spatial index, once it stopped scaling.</b> Five separate systems were each walking ~3,100 collectible nodes on every query — that is what "it gets slower the further I go" actually was. They are now bucketed into bands and pruned lazily, so nothing has to announce that an item was taken. The general lesson: when a world grows, the query has to stop looking at all of it.</li>
+          <li><b>Every site refreshes on one shared clock.</b> All six rebuild together on a single countdown rather than each on its own cycle. A per-player timer was tried and dropped, because it makes the number on screen mean something different to everyone looking at it — worse than the server load it saved. Machines are deliberately untouched by the rebuild: their contents, levels and position all survive it.</li>
+          <li><b>Automation costs time, hand work costs attention.</b> A machine spends real cycles on a difficult item where a player working by hand ignores that entirely. That asymmetry is the whole balance — automation follows you, it never gets ahead of you — and it is the lever that keeps an idle game from playing itself.</li>
+        </ul>
+      </div>
+      <div class="spec">
+        <dl>
+          <dt>Role</dt><dd>Design · Systems · 3D</dd>
+          <dt>Built with</dt><dd>Roblox · Luau · Blender</dd>
+          <dt>Scope</dt><dd>6 players · 22 collectible types · one persistent world</dd>
+          <dt>Systems</dt><dd>World generation · Economy · Machine logic · Crafting · Storage · Save data</dd>
+        </dl>
+      </div>
+    </article>
+
+    <h3 class="sub">Running</h3>
+    <p class="sub-copy">Captured in Studio during development. The interface, the site and the machines in these clips are all the systems described above, doing their jobs at the same time.</p>
+
+    <div class="clips sheet">
+      <figure>
+        <video src="__VID1__" poster="__POSTER1__" controls muted loop playsinline preload="metadata"></video>
+        <figcaption><b>The site and the interface.</b> Currency and carry weight on the left, the panel dock on the right, the shared countdown up top, and a shop prompt that only offers itself in range.</figcaption>
+      </figure>
+      <figure>
+        <video src="__VID2__" poster="__POSTER2__" controls muted loop playsinline preload="metadata"></video>
+        <figcaption><b>Machines on a plot.</b> A placed machine working its spot, the tool bar along the bottom, and a prompt on the machine itself for choosing what it should be working on.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3D ============ -->
+<section id="rig">
+  <div class="wrap">
+    <div class="rule reveal"><span class="tag">Modelling</span><span class="ln"></span><span class="idx">03 / 06</span></div>
+
+    <div class="section-head">
+      <h2>Machines that<br>look built</h2>
+      <p>Modelled in Blender for Roblox. The house rule is exposed structure — bracing, walkways, fasteners, tooling you can point at — because a clean silhouette on its own reads as a prop, and a machine has to read as something that works.</p>
+    </div>
+
+    <div class="rig sheet">
+      <figure class="wide">
+        <img src="__IMG_DECK__" alt="Close view of the rig's hexagonal deck: winch drum, control cabin, mast base and walkway railing in amber and dark steel.">
+        <figcaption><b>Fig. 02 — Drill rig, deck.</b> Winch drum, control cabin, mast base, walkway rail. Recessed panels are cut with a second inset at near-zero thickness, or the walls come out sloped like pyramids instead of straight.</figcaption>
+      </figure>
+      <figure>
+        <img src="__IMG_AUGER__" alt="Underside of the rig showing the helical drill auger between four braced legs.">
+        <figcaption><b>Fig. 03 — Drill rig, auger.</b> A real helical bit with cutting teeth. An extruded outline is a solid slab — screw flights and open frames need genuine banded geometry, or the hole simply isn't there.</figcaption>
+      </figure>
+      <figure>
+        <img src="__IMG_ROVER__" alt="Six-wheeled amber rover with a lattice derrick mast and an auger lowered through the rear deck.">
+        <figcaption><b>Fig. 04 — Rover drill.</b> Six wheels, a braced lattice derrick and the auger down through the rear deck. It sits on the rear because an auger under the middle of a chassis is invisible from every angle a player has.</figcaption>
+      </figure>
+    </div>
+
+    <div class="gallery sheet">
+      <figure>
+        <img src="__IMG_TRIPOD__" alt="Yellow tripod drill rig with a glazed operator cab and a dark auger between three braced legs.">
+        <figcaption><b>Tripod drill.</b> Glazed cab, gantry head, three splayed legs on pad feet.</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="__IMG_D3__" alt="Tracked drilling machine with an angled auger boring down into a slab of rock.">
+        <figcaption><b>Tracked borer.</b> Modelled mid-cut, auger driven into the rock at working angle rather than parked — the working angle is what makes it read as a machine doing a job instead of a vehicle standing still.</figcaption>
+      </figure>
+      <figure>
+        <img src="__IMG_D7__" alt="Orange tracked mining machine with a side conveyor and stepped access ladder.">
+        <figcaption><b>Conveyor miner.</b> Side conveyor, access ladder, cab set back over the tracks.</figcaption>
+      </figure>
+      <figure>
+        <img src="__IMG_D1__" alt="Tracked rig with a vertical auger and a mast alongside a grey and yellow cab.">
+        <figcaption><b>Track auger rig.</b> Vertical auger, guide mast, glazed cab on a tracked base.</figcaption>
+      </figure>
+      <figure>
+        <img src="__IMG_D4__" alt="Dark tracked rig with a lattice derrick and an amber banded auger.">
+        <figcaption><b>Derrick crawler.</b> Lattice mast over the tracks, auger clamped alongside it.</figcaption>
+      </figure>
+      <figure>
+        <img src="__IMG_D5__" alt="Tall orange lattice derrick tower standing on four outrigger feet.">
+        <figcaption><b>Derrick tower.</b> Open lattice the whole height, four outriggers taking the load.</figcaption>
+      </figure>
+      <figure>
+        <img src="__IMG_FURNACE__" alt="Grey industrial arc furnace with an overhead gantry, banded stack and amber handrails on a raised slab.">
+        <figcaption><b>Arc furnace.</b> Overhead gantry, banded stack, handrails around a raised slab.</figcaption>
+      </figure>
+      <figure>
+        <img src="__IMG_SM1__" alt="Stone and brick furnace with a stepped chimney stack and a fire opening at the front.">
+        <figcaption><b>Stone furnace.</b> The starter unit — masonry, stepped stack, an open hearth mouth.</figcaption>
+      </figure>
+      <figure>
+        <img src="__IMG_SM2__" alt="Riveted steel pressure vessel with flanged ports and a capped vent stack.">
+        <figcaption><b>Steel vessel.</b> Flanged ports, capped vent, the whole body one hue in three tones.</figcaption>
+      </figure>
+      <figure>
+        <img src="__IMG_SMELTER__" alt="Compact teal and white hexagonal smelter with tapping spouts on a stepped octagonal base.">
+        <figcaption><b>Smelter.</b> Stacked tiers, one hue in three tones, tapping spouts at the front.</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="__IMG_BASE__" alt="Wide view of a player base: a pitched-roof refinery hall joined by a bridge to an open drilling platform.">
+        <figcaption><b>Player base and refinery.</b> The hall, the walkway bridge and the open drilling platform, modelled as one piece so the pieces actually meet. The whole layout is rebuilt from this in code — the bases are rotated, so anything placed inside one has to be built in the hall's own frame rather than moved into place.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">A prop set, built as a system</h3>
+    <p class="sub-copy">Twenty-two collectible props on one silhouette language, each a different crystal habit grown into the same host rock so any one of them reads at a glance from across the map. They are modelled untinted on purpose — colour and material are applied per item in engine, from the same config entry that decides where it appears and what it is worth. That is the part worth copying to any game: the model is geometry, the identity is data.</p>
+
+    <div class="ores sheet">
+      <figure>
+        <img src="__ORE_AMETHYST__" alt="Grey host rock studded with violet amethyst shards.">
+        <figcaption>Amethyst</figcaption>
+      </figure>
+      <figure>
+        <img src="__ORE_EMERALD__" alt="Grey host rock set with flat green emerald faces.">
+        <figcaption>Emerald</figcaption>
+      </figure>
+      <figure>
+        <img src="__ORE_SAPPHIRE__" alt="Grey host rock with blue sapphire prisms breaking the surface.">
+        <figcaption>Sapphire</figcaption>
+      </figure>
+      <figure>
+        <img src="__ORE_NEONITE__" alt="Grey host rock with pale mint neonite blades.">
+        <figcaption>Neonite</figcaption>
+      </figure>
+      <figure>
+        <img src="__ORE_MYTHRIL__" alt="Grey host rock with steel blue mythril chips.">
+        <figcaption>Mythril</figcaption>
+      </figure>
+      <figure>
+        <img src="__ORE_ALEXANDRITE__" alt="Pale faceted boulder topped with violet alexandrite crystals.">
+        <figcaption>Alexandrite</figcaption>
+      </figure>
+      <figure>
+        <img src="__ORE_VOID__" alt="Grey host rock bristling with near-black void crystal spikes.">
+        <figcaption>Void crystal</figcaption>
+      </figure>
+      <figure>
+        <img src="__ORE_TREX__" alt="Fossil jaw with teeth part-exposed in a slab of pale stone.">
+        <figcaption>Fossil</figcaption>
+      </figure>
+    </div>
+
+    <div class="craft">
+      <div>
+        <h4>Getting colour across</h4>
+        <p>Roblox drops an FBX's material colours and everything imports grey. The fix is a baked swatch atlas — one texel per material, every UV pinned to it — so a model arrives painted instead of needing to be repainted by hand.</p>
+      </div>
+      <div>
+        <h4>Measuring, not eyeballing</h4>
+        <p>A render is judged against the shaded viewport, not raw base colour, and colours are measured off a beauty pass with a flat key mask. Procedural placement is verified by printing coordinate ranges — a dropped term looks perfectly fine in a picture.</p>
+      </div>
+      <div>
+        <h4>Models that survive import</h4>
+        <p>Parts named per assembly and material under an empty, so the wheels don't get welded into the body. Imports bake a model's yaw, which means the bounding box is not the shape and the pivot is not the axis of anything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section id="tools">
+  <div class="wrap">
+    <div class="rule reveal"><span class="tag">Scripts</span><span class="ln"></span><span class="idx">04 / 06</span></div>
+
+    <div class="section-head">
+      <h2>Scripts I've<br>mastered</h2>
+      <p>Mostly every script in this game is one I wrote myself — the server that runs it, the data layer everything reads from, and all of the interface. All Luau. These are the ones doing the real work.</p>
+    </div>
+
+    <div class="scripts sheet">
+      <h4 class="group">Server</h4>
+      <article>
+        <h5>Server core</h5>
+        <p>The main loop. Builds the world on boot, handles players joining and leaving, and runs the tick that drives every system underneath it. Large enough now to sit at Luau's ceiling of 200 locals per function, which is a discipline of its own — new helpers go inside the function that needs them, not at the top of the file.</p>
+      </article>
+      <article>
+        <h5>Networking</h5>
+        <p>Every action a player takes goes to the server as a request, never as an instruction. The client asks, the server decides whether it is allowed, does it, and tells everyone. Nothing arriving from a client is trusted — which is the difference between a game and a game people immediately break.</p>
+      </article>
+      <article>
+        <h5>Save data</h5>
+        <p>What a player keeps between sessions. Written so a retried save can never double-count, and so a failed write costs a place on a board rather than the thing somebody earned.</p>
+      </article>
+      <article>
+        <h5>Building the world in code</h5>
+        <p>Structures and props generated by a function instead of placed by hand, so the layout is something you can re-run, tune and rebuild — not geometry that has to be maintained by dragging parts around.</p>
+      </article>
+
+      <h4 class="group">Data</h4>
+      <article>
+        <h5>Config-driven content</h5>
+        <p>One table behind everything. Each item carries where it appears, how rare it is, what it costs and what it is worth — and the world generation, the pickups, the shop, the inventory and the economy all read that same entry. Adding content means editing a list, not touching game code. It is the single decision that has saved the most time.</p>
+      </article>
+
+      <h4 class="group">Interface</h4>
+      <article>
+        <h5>Inventory</h5>
+        <p>What the player is carrying, how it is sorted, and why two things that look identical are not — a crafted item keeps the value it was made at rather than the price it would fetch today.</p>
+      </article>
+      <article>
+        <h5>Shops and upgrades</h5>
+        <p>Buying, and a plan view of what you own where each thing is selected and upgraded on its own. Rows are stamped from a hidden template, so a new item needs a config entry and no layout work at all.</p>
+      </article>
+      <article>
+        <h5>Panel manager</h5>
+        <p>One screen open at a time. Every panel registers a closer, so opening anything closes whatever was up — without any panel needing to know the others exist.</p>
+      </article>
+      <article>
+        <h5>UI theme</h5>
+        <p>A shared design system rather than per-screen styling: colour, spacing, and the row layout every list in the game is built from. One place to change how all of it looks.</p>
+      </article>
+      <article>
+        <h5>Collection index</h5>
+        <p>A record of what you have found. Discovered entries show their detail; undiscovered ones show only the hint of where to go looking, which is the half that actually drives a player somewhere.</p>
+      </article>
+
+      <h4 class="group">Player and NPCs</h4>
+      <article>
+        <h5>Tools and input</h5>
+        <p>What happens when a player uses something. Binding, the pacing between uses taken from a value the server owns so both ends agree, and the checks on what is genuinely in reach.</p>
+      </article>
+      <article>
+        <h5>HUD</h5>
+        <p>The heads-up layer — a shared countdown every player sees the same value of, the notifications, and the dock that opens everything else.</p>
+      </article>
+      <article>
+        <h5>NPC routines</h5>
+        <p>Characters that walk somewhere, do a job and cope when the route goes wrong. Written to be dropped into any game, and shown in full below.</p>
+      </article>
+    </div>
+
+    <h3 class="sub">One of them in full</h3>
+    <p class="sub-copy">Breadth is easy to claim, so here is a whole module with the reasoning left in — what it is for, why it is built this way, and the parts that took measuring rather than guessing.</p>
+
+    <div class="module">
+      <div class="module-head">
+        <div>
+          <h3>NpcWorker</h3>
+          <p class="entry-thesis">The routine the site crew runs on. A worker is handed an errand made of legs — walk to the shelf, pick up, walk to the bin — and this module is what gets it there, and what it does when it doesn't arrive.</p>
+        </div>
+        <div class="spec">
+          <dl>
+            <dt>Language</dt><dd>Luau</dd>
+            <dt>Size</dt><dd>244 lines, self-contained</dd>
+            <dt>Needs</dt><dd>A model with a Humanoid and a HumanoidRootPart</dd>
+            <dt>Origin</dt><dd>Lifted out of my own crew system and kept generic, so it drops into any game</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-copy">
+          <h4>Two ways of asking for a route</h4>
+          <p>Out in the open the worker is given room and forbidden to jump, so it walks <em>around</em> scenery instead of over it — jumping is how a worker ends up standing on top of a crate. That same request comes back <code>NoPath</code> every single time on a staircase, because the flights are narrow and the navmesh reads the risers as things to hop rather than as a ramp. So stair legs ask with a slimmer body that <em>is</em> allowed to hop a tread — safe, because those legs are a few studs long with nothing to climb onto.</p>
+        </div>
+<pre class="code"><code><span class="c">-- Two ways of asking for a path.</span>
+M.OPEN  = { AgentRadius = <span class="n">2.5</span>, AgentHeight = <span class="n">6</span>, AgentCanJump = <span class="k">false</span>, AgentMaxSlope = <span class="n">60</span> }
+M.STAIR = { AgentRadius = <span class="n">1.0</span>, AgentHeight = <span class="n">6</span>, AgentCanJump = <span class="k">true</span>,  AgentMaxSlope = <span class="n">60</span> }</code></pre>
+      </div>
+
+      <div class="block">
+        <div class="block-copy">
+          <h4>A failed leg is re-pathed, never pushed through</h4>
+          <p>When a leg goes wrong the obvious move is to carry on to the next one. That is the bug. The worker is now somewhere it never planned to be, and the next leg steers straight at its target — which ignores geometry completely. <em>That</em> is what makes a worker walk through a wall. It reads as "he ignores the route"; it is really "he gave up on one leg and kept going". A lost leg breaks the loop and asks for a fresh path from wherever the body actually ended up.</p>
+        </div>
+<pre class="code"><code><span class="c">-- Walk the corners of this path. Losing one means re-pathing,</span>
+<span class="c">-- not shoving onward in the target's direction.</span>
+<span class="k">for</span> i = <span class="n">2</span>, #points <span class="k">do</span>
+    <span class="k">if</span> <span class="k">not</span> head(points[i].Position, points[i].Action == Enum.PathWaypointAction.Jump) <span class="k">then</span>
+        kept = <span class="k">false</span>      <span class="c">-- lost the line; re-path from here</span>
+        <span class="k">break</span>
+    <span class="k">end</span>
+<span class="k">end</span></code></pre>
+      </div>
+
+      <div class="block">
+        <div class="block-copy">
+          <h4>Unwedging, in the order that does least harm</h4>
+          <p>A worker that has covered no ground for a second and a half is stuck on something. It gets three escalating attempts, and the order is deliberate: re-aim first, because a fresh <code>MoveTo</code> clears most cases and can never put it on top of anything; then a step sideways, to get round whatever it is nosing into; and the hop <em>last</em>, because hopping is exactly how a worker ends up standing on the scenery instead of walking past it.</p>
+        </div>
+<pre class="code"><code>shoves += <span class="n">1</span>
+<span class="k">if</span> shoves &gt; M.SHOVES <span class="k">then</span> <span class="k">return</span> <span class="k">false</span> <span class="k">end</span>
+<span class="k">if</span> shoves == <span class="n">2</span> <span class="k">then</span>
+    hum:MoveTo(at.Position + at.CFrame.RightVector * <span class="n">4</span>)
+    task.wait(<span class="n">0.35</span>)
+<span class="k">elseif</span> shoves == <span class="n">3</span> <span class="k">then</span>
+    hum.Jump = <span class="k">true</span>
+    at.CFrame = at.CFrame + Vector3.new(<span class="n">0</span>, <span class="n">3.5</span>, <span class="n">0</span>)
+<span class="k">end</span></code></pre>
+      </div>
+
+      <div class="block">
+        <div class="block-copy">
+          <h4>Every number here was measured, not guessed</h4>
+          <p><code>ARRIVE</code> is how close counts as being at a corner — set it too small and the worker stutters at every turn, because it waits to come to a full stop before taking the next step. <code>REAIM</code> exists because <code>MoveTo</code> quietly gives up on its own after eight seconds, so the order has to be renewed before then, or the worker simply stands there with no error printed anywhere.</p>
+        </div>
+<pre class="code"><code>M.ARRIVE   = <span class="n">4.0</span>     <span class="c">-- near enough to a corner to start cutting to the next</span>
+M.REAIM    = <span class="n">3.0</span>     <span class="c">-- MoveTo gives up by itself after 8s, so renew it</span>
+M.STUCK_IN = <span class="n">1.5</span>     <span class="c">-- no ground covered for this long and it is wedged</span>
+M.TRIES    = <span class="n">4</span>       <span class="c">-- fresh paths before it will resort to steering</span>
+M.SHOVES   = <span class="n">3</span>       <span class="c">-- unwedging attempts before a leg is given up</span></code></pre>
+      </div>
+    </div>
+
+    <div class="craft" style="margin-top:clamp(34px,5vw,52px)">
+      <div>
+        <h4>Written to be read</h4>
+        <p>Comments say why, not what. The line that matters six months later is the one recording which approach was tried and rejected — a number that was measured rather than picked, or the obvious fix that turned out to be the bug.</p>
+      </div>
+      <div>
+        <h4>Working inside real limits</h4>
+        <p>Roblox caps a script at 200 locals and 200 KB of source. At that ceiling, helpers move inside the function that needs them, and stripping comments runs through a real Lua scanner — proved by diffing every string literal, not by trusting a regex.</p>
+      </div>
+      <div>
+        <h4>One place speaks</h4>
+        <p>A machine's status writes its own attribute, the sign above it and the owner's panel from one function, so no code path can quietly leave a machine showing the wrong thing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="practice">
+  <div class="wrap">
+    <div class="rule reveal"><span class="tag">How I work</span><span class="ln"></span><span class="idx">05 / 06</span></div>
+
+    <div class="section-head">
+      <h2>Measure it,<br>then say it</h2>
+    </div>
+
+    <div class="practice">
+      <div>
+        <span class="n">01</span>
+        <div>
+          <h4>Test the thing, not a proxy</h4>
+          <p>Overlapping bounding boxes prove nothing about whether two parts touch. Counting a property set to the right value proved nothing about whether it rendered. Every hypothesis reasoned about rather than measured in these projects turned out wrong.</p>
+        </div>
+      </div>
+      <div>
+        <span class="n">02</span>
+        <div>
+          <h4>Ask before building the wrong thing</h4>
+          <p>Four models were binned before a single reference screenshot settled what was wanted. A sketch or a picture up front costs a minute; four rebuilds cost a day.</p>
+        </div>
+      </div>
+      <div>
+        <span class="n">03</span>
+        <div>
+          <h4>Write for the player</h4>
+          <p>These games are played by kids. Nothing in front of a player uses industry jargon, and no mechanic explains itself in a paragraph when a shape and a colour will do it.</p>
+        </div>
+      </div>
+      <div>
+        <span class="n">04</span>
+        <div>
+          <h4>Say what actually happened</h4>
+          <p>Ship notes name what was verified, what was assumed, and what was left out. A silent failure is the expensive kind — most of the hard bugs here looked like nothing at all going wrong.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="rule reveal"><span class="tag">Contact</span><span class="ln"></span><span class="idx">06 / 06</span></div>
+
+    <div class="contact sheet">
+      <div>
+        <h3>Open to work<br>and collaboration</h3>
+        <p>Game systems, gameplay programming, technical art, or a machine that needs modelling. Reach me on Discord or through my Roblox profile — tell me what it has to do and I'll tell you what it'll take.</p>
+      </div>
+      <div class="links">
+        <a class="primary" href="https://www.roblox.com/users/620630454/profile" target="_blank" rel="noopener noreferrer">Roblox profile</a>
+        <span class="handle"><em>Discord</em>_.tyrant._</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="revblock">
+      <div><span>Drawn by</span>Tactic</div>
+      <div><span>Discipline</span>Game systems · 3D</div>
+      <div><span>Issue</span>A — 2026</div>
+      <div><span>Sheet</span>01 of 01</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var rules = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    rules.forEach(function(r){ r.classList.add("in"); });
+  } else {
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.1 });
+    rules.forEach(function(r){ ro.observe(r); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll(".rail a"));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  if ("IntersectionObserver" in window) {
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var i = sections.indexOf(e.target);
+        if (i < 0) return;
+        links.forEach(function(l){ l.classList.remove("on"); });
+        links[i].classList.add("on");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(function(s){ if (s) so.observe(s); });
+  }
+})();
+</script>
